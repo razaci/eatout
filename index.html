@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Eatout • Daily food log</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fff9eb;color:#201d19;font:16px Arial,sans-serif}
+main{max-width:1040px;margin:auto;padding:22px 24px}
+header,nav,.row,.between,.stats{display:flex;align-items:center}
+header,.between{justify-content:space-between}
+h1,h2,p{margin:0}
+h1{font:bold italic 46px Georgia;letter-spacing:-3px}
+em{color:#ed4929}
+button,input{font:inherit;color:inherit;background:#fffef9;border:2px solid;border-radius:12px;padding:12px;min-width:0}
+button{cursor:pointer;font-weight:bold;transition:transform .15s}
+button:hover{transform:translateY(-2px);background:#ffde72}
+button:active{transform:translateY(1px)}
+:focus-visible{outline:3px solid #6251eb;outline-offset:2px}
+nav{gap:8px}
+nav button{font-size:24px;padding:0;width:44px;height:44px}
+#day{font-weight:bold;height:44px}
+.panel{border:2px solid;border-radius:22px;box-shadow:4px 4px;margin-top:22px;background:#fffef9;padding:26px}
+.hero{position:relative;background:#a4e3c4;overflow:hidden;padding:30px 36px}
+.hero svg{position:absolute;right:2%;top:0;width:38%;height:100%}
+#dateTitle{font:bold 28px Georgia;letter-spacing:-1px}
+.stats{margin-top:28px;gap:6%}
+small,label{display:block;font-size:12px;text-transform:uppercase;letter-spacing:1.3px;font-weight:bold}
+strong{display:block;font-size:clamp(30px,5vw,58px);letter-spacing:-.06em;overflow-wrap:anywhere}
+.stats div{max-width:27%}
+.stats div+div{border-left:2px solid;padding-left:5%}
+form{display:grid;grid-template-columns:2fr 1fr 1fr auto;align-items:end;gap:14px}
+input{width:100%;height:48px;font-weight:normal;margin-top:7px;background:#fff9eb}
+.primary{background:#354de4;color:white;border-color:#201d19;box-shadow:2px 2px #201d19;height:48px;padding-inline:24px}
+.primary:hover{background:#2338bc}
+.columns{display:grid;grid-template-columns:1.6fr 1fr;gap:22px}
+section{min-width:0}
+h2{font:bold 25px Georgia;letter-spacing:-1px}
+aside.panel{background:#ffd777;min-width:0}
+p{line-height:1.5;font-size:15px;margin-top:8px}
+.empty{padding:28px 0;text-align:center;border-top:2px dashed #d6cebb;margin-top:22px;color:#635d51}
+.row{gap:10px;padding:13px 0;border-top:1px solid #201d1933;margin-top:10px}
+.row b{flex:1;overflow-wrap:anywhere}
+.row span{font-size:14px}
+.row button{padding:7px 12px;font-size:20px}
+.repeat{width:100%;text-align:left;margin-top:12px;overflow-wrap:anywhere}
+.repeat span{float:right;font-size:22px}
+.repeat small{letter-spacing:0;margin-top:5px;text-transform:none}
+#today{border:0;padding:8px;background:transparent;text-decoration:underline}
+footer{text-align:center;font-size:13px;margin:26px;color:#635d51}
+@media(max-width:760px){
+main{padding:12px}
+h1{font-size:32px;letter-spacing:-2px}
+nav{gap:4px}nav button{width:36px}#day{width:137px;padding:4px;font-size:14px}
+.panel{padding:17px;margin-top:16px}
+form{grid-template-columns:1fr 1fr;gap:12px}
+label:first-child,.primary{grid-column:1/-1}
+.columns{display:block}
+#dateTitle{font-size:21px}
+.stats{margin-top:18px;gap:12px}
+.stats div{max-width:32%}
+.stats div+div{padding-left:10px}
+small{font-size:10px}
+.hero svg{right:-1%;width:35%}
+strong{font-size:clamp(21px,6.5vw,35px)}
+.row{gap:6px}
+}
+@media(max-width:355px){header{flex-wrap:wrap}.hero svg{width:29%}}
+</style>
+<main>
+<header><h1>eatout<em>.</em></h1>
+<nav aria-label="Log date"><button id="prev" aria-label="Previous day">‹</button><input type="date" id="day" aria-label="Choose date" min="0001-01-01" max="9999-12-31"><button id="next" aria-label="Next day">›</button></nav></header>
+<section class="panel hero">
+<svg viewBox="0 0 330 200" aria-hidden="true" stroke="#201d19" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+<ellipse cx="170" cy="184" rx="104" ry="6" stroke="none" fill="#63bc96"/>
+<path fill="#fff9eb" d="M43 28q0 22 18 22-18 0-18 22 0-22-18-22 18 0 18-22M286 114q0 17 15 17-15 0-15 17 0-17-15-17 15 0 15-17"/>
+<path d="M141 127q-5 27-36 27m80-26q-2 26 21 43M109 88Q69 112 58 137m166-61q29 31 46-17" fill="none" stroke-width="9"/>
+<path fill="#fff9eb" d="M66 132c-21-15-42 32-18 25 6 14 24-3 23-16zm198-65c-19-16-2-29 3-17-3-35 15-34 13-6 20-12 26 21-2 27z"/>
+<path fill="#ff5736" d="M115 146l-9 28q-36-7-30-35c6-23 24-14 23 3zm75 22l17-11q27-18 36 6 5 16-46 21z"/>
+<path fill="none" stroke="#fff9eb" d="M81 142q0 17 20 23m101 12 34-12"/>
+<g transform="rotate(-10 165 88)">
+<rect x="92" y="94" width="147" height="46" rx="23" fill="#ffad38"/>
+<rect x="85" y="83" width="161" height="35" rx="17" fill="#92452b"/>
+<path fill="#ffda42" d="M87 92l38 28 30-22 45 16 42-23z"/>
+<path fill="#7bc846" d="M91 72q-24 30 9 22t32 1 35 0 34 0 39 0 0-21z"/>
+<path fill="#ffad38" d="M87 74C88-6 232-7 244 72Q246 85 230 85H101Q85 85 87 74Z"/>
+<path stroke="#fff6c9" d="M115 44l5-4m18-10 6-1m21 1 4 3m19-3 5 2m16 8 4 5"/>
+<g fill="#201d19"><ellipse cx="149" cy="54" rx="3" ry="8"/><ellipse cx="181" cy="54" rx="3" ry="8"/></g>
+<path d="M153 66q12 15 24 0" fill="none"/>
+<path stroke="#f35630" stroke-width="7" d="M128 63h7m61 0h7"/>
+</g></svg>
+<h2 id="dateTitle"></h2>
+<div class="stats" aria-live="polite"><div><small>Spent</small><strong id="spent"></strong></div><div><small>Calories</small><strong id="total"></strong></div></div>
+</section>
+<form class="panel" id="entry">
+<label>Food or drink<input required maxlength="100" id="food" placeholder="e.g. Breakfast burrito"></label>
+<label>Cost ($)<input type="number" inputmode="decimal" min="0" max="999999" step=".01" id="price" placeholder="0.00"></label>
+<label>Calories<input type="number" inputmode="decimal" min="0" max="999999" step=".01" id="cal" placeholder="0"></label>
+<button class="primary">＋ Add entry</button>
+</form>
+<p role="alert" id="warning" hidden>Storage unavailable. Changes will be lost when you leave.</p>
+<div class="columns"><section class="panel"><div class="between"><h2>Daily log</h2><button id="today">Today</button></div><div id="list"></div></section>
+<aside class="panel"><h2>Recent entries</h2><p>Tap to add again to the selected day.</p><div id="recent"></div></aside></div>
+<footer>Saved in this browser only.</footer>
+</main>
+<script>
+const $ = id => document.getElementById(id)
+const key = 'eatout.v1'
+const money = cents => '$'+(cents/100).toFixed(2)
+const dateKey = d => [String(d.getFullYear()).padStart(4,'0'),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')
+let selected = dateKey(new Date()), entries = []
+try { entries = JSON.parse(localStorage.getItem(key) || '[]') }
+catch { $('warning').hidden=false }
+
+function save(){
+  try { localStorage.setItem(key, JSON.stringify(entries)) }
+  catch { $('warning').hidden=false }
+  render()
+}
+
+function add({name,cost,calories}){
+  entries.unshift({name,cost,calories,date:selected})
+  save()
+}
+
+function node(tag,text,parent){
+  const el=document.createElement(tag)
+  el.textContent=text
+  parent.append(el)
+  return el
+}
+
+function render(){
+  $('day').value=selected
+  const today = selected===dateKey(new Date())
+  $('today').hidden=today
+  const date=new Date(selected+'T12:00:00')
+  $('dateTitle').textContent=(today?'Today, ':'')+date.toLocaleDateString('en-US',{month:'short',day:'numeric',weekday:today?undefined:'short'})
+  const list=$('list'), recent=$('recent')
+  list.replaceChildren()
+  recent.replaceChildren()
+  let cost=0, calories=0
+  const seen=new Set()
+  for(const item of entries){
+    const signature=JSON.stringify([item.name,item.cost,item.calories])
+    if(!seen.has(signature)){
+      seen.add(signature)
+      const repeat=node('button','',recent)
+      repeat.className='repeat'
+      node('span','＋',repeat)
+      node('b',item.name,repeat)
+      node('small',money(item.cost)+' · '+item.calories/100+' kcal',repeat)
+      repeat.onclick=()=>add(item)
+    }
+    if(item.date!==selected) continue
+    cost+=item.cost
+    calories+=item.calories
+    const row=node('div','',list)
+    row.className='row'
+    node('b',item.name,row)
+    node('span',money(item.cost)+' · '+item.calories/100+' kcal',row)
+    const remove=node('button','×',row)
+    remove.setAttribute('aria-label','Delete '+item.name)
+    remove.onclick=()=>{
+      entries.splice(entries.indexOf(item),1)
+      save()
+    }
+  }
+  if(!list.children.length) node('p','No entries for this day yet.',list).className='empty'
+  $('spent').textContent=money(cost)
+  $('total').textContent=(calories/100).toLocaleString('en-US')
+}
+
+function shift(days){
+  const d=new Date(selected+'T12:00:00')
+  d.setDate(d.getDate()+days)
+  if(d.getFullYear()>0 && d.getFullYear()<10000) selected=dateKey(d)
+  render()
+}
+$('prev').onclick=()=>shift(-1)
+$('next').onclick=()=>shift(1)
+$('today').onclick=()=>{selected=dateKey(new Date());render()}
+$('day').onchange=event=>{
+  if(event.target.value && event.target.validity.valid) selected=event.target.value
+  render()
+}
+$('food').oninput=()=> $('food').setCustomValidity('')
+$('entry').onsubmit=event=>{
+  event.preventDefault()
+  const name=$('food').value.trim()
+  if(!name){
+    $('food').setCustomValidity('Enter a food or drink.')
+    $('food').reportValidity()
+    return
+  }
+  add({name,cost:Math.round($('price').value*100),calories:Math.round($('cal').value*100)})
+  $('entry').reset()
+  $('food').focus()
+}
+render()
+</script>
+</html>
