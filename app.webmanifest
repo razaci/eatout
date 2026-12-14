@@ -1,0 +1,17 @@
+{
+  "name": "Eatout • Food diary",
+  "short_name": "Eatout",
+  "display": "standalone",
+  "start_url": "./index.html",
+  "scope": "./",
+  "background_color": "#fff9eb",
+  "theme_color": "#a4e3c4",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

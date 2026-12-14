@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Eatout • Daily food log</title>
+<link rel="manifest" href="app.webmanifest"><link rel="icon" href="icon.svg"><meta name="theme-color" content="#a4e3c4"><title>Eatout • Daily food log</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#fff9eb;color:#201d19;font:16px Arial,sans-serif}
@@ -64,12 +64,115 @@ strong{font-size:clamp(21px,6.5vw,35px)}
 .row{gap:6px}
 }
 @media(max-width:355px){header{flex-wrap:wrap}.hero svg{width:29%}}
+
+[hidden]{display:none!important}
+body{--paper:#fffef9;--ink:#201d19;--cream:#fff9eb;--soft:#655c52;--line:#201d192b}
+body.dark{--paper:#252632;--ink:#fff9eb;--cream:#181923;--soft:#cec9c0;--line:#ffffff40;background:var(--cream);color:var(--ink);color-scheme:dark}
+body.dark .panel:not(.hero):not(aside),body.dark button:not(.primary):not(.active),body.dark input,body.dark select{background:var(--paper);color:var(--ink)}
+body.dark .panel:not(.hero):not(aside){box-shadow:4px 4px #080808}
+.hero,aside.panel,.wrapped,.hero button{color:#201d19}
+.dark aside button{color:#201d19}
+.dark .hero button{background:#fff9eb!important;color:#201d19!important}
+footer,.empty,.sub{color:var(--soft)}
+#tabs{display:flex;gap:5px;margin-top:16px;border-block:2px solid;padding:7px 0}
+#tabs button{flex:1;font-size:15px;padding:10px 2px;border:none;background:transparent}
+#tabs .active{background:#201d19;color:white}
+.dark #tabs .active{background:#a4e3c4;color:#201d19}
+select{background:var(--cream);color:inherit;border:2px solid;border-radius:12px;min-width:0;font:inherit;padding:10px;max-width:100%}
+label select{width:100%;height:48px;margin-top:7px;font:16px Arial;text-transform:none}
+.tools,.flex{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+.tools{margin:0 0 18px}
+.tools button,.compact{font-size:14px;padding:10px}
+.full{grid-column:1/-1}
+.grid,.trio,.quad{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.trio{grid-template-columns:repeat(3,minmax(0,1fr))}
+.quad{grid-template-columns:repeat(4,minmax(0,1fr))}
+details{padding-top:8px}
+summary{font-weight:bold;cursor:pointer;padding:8px 0}
+.stats{gap:3%;margin:18px 0}
+.stats div,.stats div+div{max-width:29%;border:0;padding:0}
+strong{font-size:clamp(23px,4vw,46px)}
+meter{display:block;width:100%;height:14px}
+.hero{padding:26px 30px}
+.hero svg{pointer-events:none;animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-4px) rotate(2deg)}}
+#remaining{max-width:64%;font-weight:bold;font-size:15px}
+.row{border-color:var(--line);flex-wrap:wrap;overflow-wrap:anywhere}
+.row div{flex:1 1 110px;min-width:0}
+.row p,.sub{font-size:14px}
+.row button{font-size:15px;padding:10px}
+img{object-fit:cover;border-radius:14px}
+#preview{max-height:230px;max-width:100%}
+#notice{position:sticky;top:6px;z-index:20;background:#ffde72;color:#201d19;border-radius:10px;padding:10px;margin-top:8px}
+h3{margin:20px 0 10px}
+.panel{overflow-wrap:anywhere}
+.ring{width:106px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--color) var(--pct),var(--line) 0);margin:10px auto}
+.ring b{border-radius:50%;width:78%;height:78%;background:var(--paper);display:grid;place-items:center;font-size:18px}
+.rings{text-align:center}
+.chart{display:flex;align-items:end;height:152px;gap:3px;margin-top:20px;border-bottom:2px solid}
+.chart button{height:100%;display:flex;flex:1;min-width:0;flex-direction:column;justify-content:end;align-items:center;background:transparent!important;padding:0;border:none;font-size:11px;gap:5px}
+.chart i{width:100%;max-width:48px;background:#5766f4;border-radius:6px 6px 0 0;animation:rise .45s;transform-origin:bottom}
+@keyframes rise{from{transform:scaleY(0)}}
+.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center}
+.calendar button{padding:8px 0;border:1px solid var(--line);background:var(--cream)}
+.calendar .hit{background:rgba(72,192,135,var(--a))!important}
+.wrapped{background:#ffda71!important;color:#201d19!important;position:relative}
+.wrapped svg{float:right;width:115px}
+#map{height:310px;border-radius:16px;z-index:0;color:#201d19}
+a{color:inherit}
+@media(max-width:760px){
+.hero{padding:16px}
+#remaining{font-size:13px}
+#tabs button{font-size:13px}
+.quad{grid-template-columns:1fr 1fr}
+form .primary{grid-row:auto}
+.ring{width:78px}
+.ring b{font-size:14px}
+.trio{gap:6px}
+.rings{font-size:13px}
+.grid{gap:9px}
+.tools{gap:5px;margin-bottom:10px}
+.tools button{padding:9px;font-size:13px}
+.chart{gap:2px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+#who{max-width:38vw}
+@media(min-width:761px){.stats div{min-width:15%}.stats div+div{padding-left:3%;border-left:2px solid #201d1940}}
+.hero.party svg{transform-origin:50% 65%}
+.hero svg{height:94%;top:3%}
+#tabs button{white-space:nowrap}
+#notice{position:fixed;top:auto;bottom:14px;left:50%;transform:translateX(-50%);width:max-content;max-width:90vw;box-shadow:2px 2px;border:2px solid}
+.hero.party svg{animation:celebrate .55s ease-out}
+@keyframes celebrate{40%{transform:translateY(-10px) rotate(8deg)}}
+.hero.party ellipse[cx="181"]{ry:2;rx:8}
+#badges{display:flex;gap:13px;flex-wrap:wrap;clear:both}
+#badges div{text-align:center;font-weight:bold;font-size:14px}
+#badges svg{float:none;display:block;width:82px;margin:auto}
+#badges .locked{filter:grayscale(1);opacity:.6}
+#gallery{display:flex;gap:9px;overflow:auto}
+#gallery button{padding:4px}
+#gallery img{width:130px;height:110px;display:block}
+#gallery span{display:block;max-width:130px;margin:6px auto}
+#gallery:empty{display:none}
+@media(max-width:760px){
+#tabs button{font-size:12px}
+#tabs button:last-child{flex:1.4}
+.tools button{font-size:12px;padding:10px 6px}
+.tools{gap:4px}
+.hero svg{width:40%}
+#badges svg{width:55px}
+#badges div{font-size:11px}
+#badges{justify-content:space-between;gap:3px}
+}
 </style>
 <main>
-<header><h1>eatout<em>.</em></h1>
-<nav aria-label="Log date"><button id="prev" aria-label="Previous day">‹</button><input type="date" id="day" aria-label="Choose date" min="0001-01-01" max="9999-12-31"><button id="next" aria-label="Next day">›</button></nav></header>
-<section class="panel hero">
-<svg viewBox="0 0 330 200" aria-hidden="true" stroke="#201d19" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+<header><h1>eatout<em>.</em></h1><div class="flex"><select id="who" aria-label="Active diner"></select><button id="theme" aria-label="Toggle dark mode">◐</button></div></header>
+<div class="between" style="margin-top:12px"><nav aria-label="Log date"><button id="prev" aria-label="Previous day">‹</button><input type="date" id="day" aria-label="Choose date" min="0001-01-01" max="9999-12-31"><button id="next" aria-label="Next day">›</button></nav><button id="today">Today</button></div>
+<div id="tabs"><button>Diary</button><button>Insights</button><button>Discover</button><button>Goals &amp; sync</button></div>
+<div id="notice" role="status" hidden></div><p id="warning" role="alert" hidden>Browser storage unavailable or full. Export your data before closing.</p>
+<article id="diary">
+<section class="panel hero"><svg viewBox="0 0 330 200" aria-hidden="true" stroke="#201d19" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
 <ellipse cx="170" cy="184" rx="104" ry="6" stroke="none" fill="#63bc96"/>
 <path fill="#fff9eb" d="M43 28q0 22 18 22-18 0-18 22 0-22-18-22 18 0 18-22M286 114q0 17 15 17-15 0-15 17 0-17-15-17 15 0 15-17"/>
 <path d="M141 127q-5 27-36 27m80-26q-2 26 21 43M109 88Q69 112 58 137m166-61q29 31 46-17" fill="none" stroke-width="9"/>
@@ -88,113 +191,42 @@ strong{font-size:clamp(21px,6.5vw,35px)}
 <path stroke="#f35630" stroke-width="7" d="M128 63h7m61 0h7"/>
 </g></svg>
 <h2 id="dateTitle"></h2>
-<div class="stats" aria-live="polite"><div><small>Spent</small><strong id="spent"></strong></div><div><small>Calories</small><strong id="total"></strong></div></div>
-</section>
-<form class="panel" id="entry">
-<label>Food or drink<input required maxlength="100" id="food" placeholder="e.g. Breakfast burrito"></label>
+<div class="stats" aria-live="polite"><div><small>Spent</small><strong id="spent"></strong><meter id="cashMeter"></meter></div><div><small>Calories</small><strong id="total"></strong><meter id="calMeter"></meter></div></div>
+<div id="remaining"></div></section>
+<section class="panel">
+<div class="tools"><button id="menuBtn">Menu search</button><button id="photoBtn">＋ Photo</button><button id="scanBtn">Scan receipt</button></div>
+<input hidden type="file" accept="image/*" id="upload">
+<div id="media" hidden><img id="preview" alt="Selected photo"><p id="progress"></p><div class="flex" id="choices"></div><button id="clearPhoto" class="compact">Clear photo</button></div>
+<form id="entry">
+<label>Food or drink<input required maxlength="100" id="food" placeholder="Breakfast burrito"></label>
 <label>Cost ($)<input type="number" inputmode="decimal" min="0" max="999999" step=".01" id="price" placeholder="0.00"></label>
 <label>Calories<input type="number" inputmode="decimal" min="0" max="999999" step=".01" id="cal" placeholder="0"></label>
-<button class="primary">＋ Add entry</button>
-</form>
-<p role="alert" id="warning" hidden>Storage unavailable. Changes will be lost when you leave.</p>
-<div class="columns"><section class="panel"><div class="between"><h2>Daily log</h2><button id="today">Today</button></div><div id="list"></div></section>
-<aside class="panel"><h2>Recent entries</h2><p>Tap to add again to the selected day.</p><div id="recent"></div></aside></div>
-<footer>Saved in this browser only.</footer>
-</main>
-<script>
-const $ = id => document.getElementById(id)
-const key = 'eatout.v1'
-const money = cents => '$'+(cents/100).toFixed(2)
-const dateKey = d => [String(d.getFullYear()).padStart(4,'0'),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')
-let selected = dateKey(new Date()), entries = []
-try { entries = JSON.parse(localStorage.getItem(key) || '[]') }
-catch { $('warning').hidden=false }
-
-function save(){
-  try { localStorage.setItem(key, JSON.stringify(entries)) }
-  catch { $('warning').hidden=false }
-  render()
-}
-
-function add({name,cost,calories}){
-  entries.unshift({name,cost,calories,date:selected})
-  save()
-}
-
-function node(tag,text,parent){
-  const el=document.createElement(tag)
-  el.textContent=text
-  parent.append(el)
-  return el
-}
-
-function render(){
-  $('day').value=selected
-  const today = selected===dateKey(new Date())
-  $('today').hidden=today
-  const date=new Date(selected+'T12:00:00')
-  $('dateTitle').textContent=(today?'Today, ':'')+date.toLocaleDateString('en-US',{month:'short',day:'numeric',weekday:today?undefined:'short'})
-  const list=$('list'), recent=$('recent')
-  list.replaceChildren()
-  recent.replaceChildren()
-  let cost=0, calories=0
-  const seen=new Set()
-  for(const item of entries){
-    const signature=JSON.stringify([item.name,item.cost,item.calories])
-    if(!seen.has(signature)){
-      seen.add(signature)
-      const repeat=node('button','',recent)
-      repeat.className='repeat'
-      node('span','＋',repeat)
-      node('b',item.name,repeat)
-      node('small',money(item.cost)+' · '+item.calories/100+' kcal',repeat)
-      repeat.onclick=()=>add(item)
-    }
-    if(item.date!==selected) continue
-    cost+=item.cost
-    calories+=item.calories
-    const row=node('div','',list)
-    row.className='row'
-    node('b',item.name,row)
-    node('span',money(item.cost)+' · '+item.calories/100+' kcal',row)
-    const remove=node('button','×',row)
-    remove.setAttribute('aria-label','Delete '+item.name)
-    remove.onclick=()=>{
-      entries.splice(entries.indexOf(item),1)
-      save()
-    }
-  }
-  if(!list.children.length) node('p','No entries for this day yet.',list).className='empty'
-  $('spent').textContent=money(cost)
-  $('total').textContent=(calories/100).toLocaleString('en-US')
-}
-
-function shift(days){
-  const d=new Date(selected+'T12:00:00')
-  d.setDate(d.getDate()+days)
-  if(d.getFullYear()>0 && d.getFullYear()<10000) selected=dateKey(d)
-  render()
-}
-$('prev').onclick=()=>shift(-1)
-$('next').onclick=()=>shift(1)
-$('today').onclick=()=>{selected=dateKey(new Date());render()}
-$('day').onchange=event=>{
-  if(event.target.value && event.target.validity.valid) selected=event.target.value
-  render()
-}
-$('food').oninput=()=> $('food').setCustomValidity('')
-$('entry').onsubmit=event=>{
-  event.preventDefault()
-  const name=$('food').value.trim()
-  if(!name){
-    $('food').setCustomValidity('Enter a food or drink.')
-    $('food').reportValidity()
-    return
-  }
-  add({name,cost:Math.round($('price').value*100),calories:Math.round($('cal').value*100)})
-  $('entry').reset()
-  $('food').focus()
-}
-render()
-</script>
-</html>
+<button class="primary" id="submit">＋ Add entry</button>
+<details class="full" id="more"><summary>Nutrition, restaurant & ratings</summary>
+<div class="quad"><label>Protein (g)<input id="m0" type="number" min="0" max="999999" step=".01" placeholder="—"></label><label>Carbs (g)<input id="m1" type="number" min="0" max="999999" step=".01" placeholder="—"></label><label>Fat (g)<input id="m2" type="number" min="0" max="999999" step=".01" placeholder="—"></label><label>Sodium (mg)<input id="m3" type="number" min="0" max="999999" step=".01" placeholder="—"></label></div>
+<div class="grid" style="margin-top:15px"><label>Meal type<select id="kind"><option>Dining out</option><option>Home</option></select></label><label>Restaurant<input id="place" list="places" maxlength="100" placeholder="Optional"></label></div><datalist id="places"></datalist>
+<div class="trio"><label>Taste<select id="r0"><option value="">—</option><option value="1">1/5</option><option value="2">2/5</option><option value="3">3/5</option><option value="4">4/5</option><option value="5">5/5</option></select></label><label>Price<select id="r1"><option value="">—</option><option value="1">1/5</option><option value="2">2/5</option><option value="3">3/5</option><option value="4">4/5</option><option value="5">5/5</option></select></label><label>Value<select id="r2"><option value="">—</option><option value="1">1/5</option><option value="2">2/5</option><option value="3">3/5</option><option value="4">4/5</option><option value="5">5/5</option></select></label></div>
+<p class="flex"><button type="button" class="compact" id="pin">Pin current location</button><span id="coords"></span><button type="button" class="compact" id="unpin" hidden>Remove pin</button></p>
+</details></form><button id="cancel" hidden>Cancel edit</button></section>
+<div class="columns"><section class="panel"><h2>Daily log</h2><p class="sub" id="macros"></p><div id="list"></div></section>
+<aside class="panel"><h2>Quick picks</h2><p>Tap to log again. Star a meal to keep it.</p><div id="recent"></div></aside></div>
+</article>
+<article hidden>
+<section class="panel"><div class="between"><h2>Insights</h2><select id="scope"><option>My diary</option><option>Household</option></select></div><div id="rings"></div>
+<div class="flex"><select id="period"><option>This week</option><option>This month</option></select><select id="metric"><option>Spending</option><option>Calories</option><option>Protein</option></select></div>
+<div id="bars" class="chart"></div><p id="summary"></p><div id="analysis"></div><div id="gallery"></div></section>
+<div class="columns"><section class="panel"><h2 id="monthName"></h2><p class="sub">Darker green means more spending. Select a day to open it.</p><div id="heat" class="calendar"></div></section><section class="panel"><h2>Restaurant value</h2><div id="ranking"></div></section></div>
+<section id="wrapped" class="panel wrapped"></section></article>
+<article hidden>
+<section class="panel"><h2>Find a meal</h2><input type="search" id="query" aria-label="Search menu" placeholder="Try Subway, tacos or your saved meals"><p class="sub">Includes 515 historical US menu items from <a href="https://github.com/rfordatascience/tidytuesday/tree/main/data/2018/2018-09-04">TidyTuesday (2018)</a>. Check current portions and availability. Prices come from your diary.</p><div id="results"></div></section>
+<section class="panel"><h2>Fits your day</h2><p id="allow"></p><p class="flex"><button id="locate">Within 5 km</button><button id="anywhere">All distances</button></p><div id="matches"></div>
+<details><summary>Find other restaurants nearby</summary><p class="sub">Search OpenStreetMap within 1.5 km. This sends your approximate position to the public Overpass service. Menu and price coverage varies.</p><p><button id="lookup">Search around me</button></p><div id="nearby"></div></details></section>
+<section class="panel"><h2>Places & orders</h2><p class="sub">Pin meals where you eat. Loading the map requests tiles for these areas from OpenStreetMap.</p><p><button id="showMap">Show my map</button></p><div id="map" hidden></div><div id="history"></div></section></article>
+<article hidden>
+<section class="panel"><h2>My targets</h2><p>Set your own daily nutrition and spending goals. Weeks start Monday.</p>
+<form id="goals" class="grid"><label>Daily $<input type="number" id="g0" min=".01" max="9999999" step=".01" placeholder="Unset"></label><label>Weekly $<input type="number" id="g1" min=".01" max="9999999" step=".01" placeholder="Unset"></label><label>Monthly $<input type="number" id="g2" min=".01" max="9999999" step=".01" placeholder="Unset"></label><label>Daily kcal<input type="number" id="g3" min=".01" max="9999999" step=".01" placeholder="Unset"></label><label>Protein g<input type="number" id="g4" min=".01" max="9999999" step=".01" placeholder="Unset"></label><label>Carbs g<input type="number" id="g5" min=".01" max="9999999" step=".01" placeholder="Unset"></label><label>Fat g<input type="number" id="g6" min=".01" max="9999999" step=".01" placeholder="Unset"></label><label>Sodium mg<input type="number" id="g7" min=".01" max="9999999" step=".01" placeholder="Unset"></label><button class="primary full">Save goals</button></form></section>
+<section class="panel"><h2>Household</h2><p>Switch diners at the top. Everyone using this diary can see all profiles.</p><p class="flex"><input id="person" maxlength="24" placeholder="Diner name" aria-label="Diner name"><button id="addPerson">Add diner</button><button id="rename">Rename active diner</button></p></section>
+<section class="panel"><h2>Data & devices</h2><p class="flex"><button id="csv">Excel CSV</button><button id="backup">Backup JSON</button><button id="restore">Restore backup</button><input type="file" id="importFile" accept=".json" hidden><button id="install">Install app</button></p><p>Saved in this browser. Backups include all diners, pins and goals. Photos stay on this device.</p>
+<details><summary>Optional account & cloud sync</summary><p id="cloudState"></p><div id="auth" hidden><input id="email" type="email" placeholder="Email"><input id="password" type="password" placeholder="Password"><p class="flex"><button id="signup">Sign up</button><button id="login">Sign in</button><button id="pull">Download diary</button><button id="push">Upload diary</button><button id="logout">Sign out</button></p></div></details></section></article>
+<footer>Eatout • <span id="offline">Local diary</span> • <a href="https://github.com/razaci/eatout/blob/main/SETUP.md">Source & setup</a></footer></main>
+<script src="menu.js"></script><script src="app.js"></script><script src="extras.js"></script></html>
